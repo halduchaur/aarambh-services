@@ -64,7 +64,7 @@ const _imgByName = (name) => {
 
 import maha_id from "./assets/service_images/mahaid.png";   // update extension if .jpg / .webp
 import mahadbt from "./assets/service_images/mahadbt.png";  // update extension if .jpg / .webp
-import ll_test from "./assets/service_images/lltest.png";   // update extension if .jpg / .webp
+import ll_test from "./assets/service_images/mahadbt.png";   // update extension if .jpg / .webp
 
 
 /* Categories shown as filter chips, in display order */
