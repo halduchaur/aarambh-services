@@ -1,6 +1,6 @@
 const en = {
     header: {
-      marquee: "We are an Non- governmenttt / private  platform committed to deliver successful services. 100% encrypted.",
+      marquee: "We are an Non- government / private  platform committed to deliver successful services. 100% encrypted.",
       tagline: "Guidance you can trust",
       nav_home: "Home",
       nav_services: "Services",

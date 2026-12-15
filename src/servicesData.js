@@ -58,9 +58,14 @@ const _imgByName = (name) => {
   const hit = Object.keys(_newSvcImages).find((p) => p.split("/").pop().replace(/\.[^.]+$/, "").toLowerCase() === name.toLowerCase());
   return hit ? _newSvcImages[hit] : "";
 };
-const maha_id = _imgByName("mahaid");
-const mahadbt = _imgByName("mahadbt");
-const ll_test = _imgByName("lltest");
+// const maha_id = _imgByName("mahaid");
+// const mahadbt = _imgByName("mahadbt");
+// const ll_test = _imgByName("lltest");
+
+import maha_id from "./assets/service_images/mahaid.png";   // update extension if .jpg / .webp
+import mahadbt from "./assets/service_images/mahadbt.png";  // update extension if .jpg / .webp
+import ll_test from "./assets/service_images/lltest.png";   // update extension if .jpg / .webp
+
 
 /* Categories shown as filter chips, in display order */
 const SERVICE_CATEGORIES = [
