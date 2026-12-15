@@ -51,6 +51,17 @@ import vehicle_tax from "./assets/service_images/vehicle_tax.jpg";
 import vitthal from "./assets/service_images/vitthal.jpg";
 import voter from "./assets/service_images/voter.jpg";
 
+/* Images for the newest services (src/assets/service_images/lltest, mahaid, mahadbt) —
+   resolved by file name, so it works whatever the extension is (png / jpg / jpeg / webp / avif / svg). */
+const _newSvcImages = import.meta.glob("./assets/service_images/*.{png,jpg,jpeg,webp,avif,svg,PNG,JPG,JPEG,WEBP}", { eager: true, import: "default" });
+const _imgByName = (name) => {
+  const hit = Object.keys(_newSvcImages).find((p) => p.split("/").pop().replace(/\.[^.]+$/, "").toLowerCase() === name.toLowerCase());
+  return hit ? _newSvcImages[hit] : "";
+};
+const maha_id = _imgByName("mahaid");
+const mahadbt = _imgByName("mahadbt");
+const ll_test = _imgByName("lltest");
+
 /* Categories shown as filter chips, in display order */
 const SERVICE_CATEGORIES = [
   { id: "all", label: "All Services" },
@@ -1291,6 +1302,131 @@ const SERVICES = [
     }
   },
   {
+    id: "maha-id-card",
+    image: maha_id,
+    apply_form: "/aarambh-aadhaar-form.html",
+
+    name: {
+      en: "Maha ID Card",
+      hi: "महा आईडी कार्ड"
+    },
+
+    category: {
+      en: "Identity",
+      hi: "पहचान"
+    },
+
+    tag: {
+      en: "New",
+      hi: "नया"
+    },
+
+    fees: { service: 99, govt: null },
+
+    price: {
+      en: "₹99",
+      hi: "₹99"
+    },
+
+    summary: {
+      en: "Get your Maha ID — a single digital ID for Maharashtra government online services and schemes such as MahaDBT — created with careful, step-by-step assistance.",
+      hi: "अपना Maha ID बनवाएं — महाराष्ट्र सरकार की ऑनलाइन सेवाओं और MahaDBT जैसी योजनाओं के लिए एक डिजिटल आईडी — पूरी प्रक्रिया में सावधानीपूर्वक सहायता के साथ।"
+    },
+
+    benefits: {
+      en: [
+        "Assistance creating your Maha ID using your Aadhaar, mobile number, and email details.",
+        "A single ID and login that helps you access multiple Maharashtra government online services and schemes, including MahaDBT.",
+        "Careful entry of your personal details to help avoid name or Aadhaar mismatch issues.",
+        "Guidance on verifying your mobile number and email so your Maha ID is ready to use.",
+        "Helps you get ready in advance for scholarship and scheme applications that need a Maha ID.",
+        "Regular status updates over WhatsApp until your Maha ID is ready."
+      ],
+
+      hi: [
+        "आपके आधार, मोबाइल नंबर और ईमेल विवरण के आधार पर Maha ID बनाने में सहायता।",
+        "एक ही ID और लॉगिन, जिससे MahaDBT सहित महाराष्ट्र सरकार की कई ऑनलाइन सेवाओं और योजनाओं तक पहुंचना आसान होता है।",
+        "नाम या आधार में अंतर जैसी समस्याओं से बचने के लिए आपके व्यक्तिगत विवरण को सावधानी से भरना।",
+        "मोबाइल नंबर और ईमेल के सत्यापन में मार्गदर्शन, ताकि आपका Maha ID उपयोग के लिए तैयार रहे।",
+        "जिन स्कॉलरशिप और योजनाओं में Maha ID चाहिए, उनके आवेदन के लिए पहले से तैयार होने में सहायता।",
+        "Maha ID तैयार होने तक WhatsApp पर नियमित स्टेटस अपडेट।"
+      ]
+    },
+
+    faqs: {
+      en: [
+        {
+          q: "What is a Maha ID?",
+          a: "Maha ID is a single digital ID and login used to access Maharashtra government online services and schemes through one account. It may be required to sign in to portals such as MahaDBT."
+        },
+        {
+          q: "Who needs a Maha ID?",
+          a: "Residents of Maharashtra, including students, who want to apply for state government schemes, scholarships, or online services that ask for a Maha ID login."
+        },
+        {
+          q: "What documents are required for a Maha ID?",
+          a: "Your Aadhaar card, along with an active mobile number and email ID. A clear copy of your Aadhaar is generally sufficient; original documents are usually not required upfront."
+        },
+        {
+          q: "What is the process for a Maha ID?",
+          a: "The process generally involves collecting your Aadhaar, mobile, and email details, creating the Maha ID account, completing the applicable mobile and email verification, and confirming that the ID works before it is handed over to you."
+        },
+        {
+          q: "How long does a Maha ID take?",
+          a: "The typical turnaround is around 24-48 hours. This can vary depending on verification and portal availability, so it should be treated as an estimate rather than a guarantee."
+        },
+        {
+          q: "What are the charges involved in a Maha ID?",
+          a: "Creating a Maha ID does not generally involve a government fee. Aarambh India's ₹99 is a service facilitation fee for assisting with the process. If any other applicable charge arises, it is shared with you before proceeding."
+        },
+        {
+          q: "What happens if my Maha ID creation fails or is delayed?",
+          a: "Common reasons include a name or Aadhaar mismatch, mobile or email verification not completing, incorrect details, or temporary portal issues. These can usually be corrected and the process retried."
+        },
+        {
+          q: "How does Aarambh India help with a Maha ID?",
+          a: "Aarambh India verifies your details, assists with creating and verifying the Maha ID, helps resolve common information mismatches, and provides regular status updates over WhatsApp until the ID is ready."
+        }
+      ],
+
+      hi: [
+        {
+          q: "Maha ID क्या है?",
+          a: "Maha ID एक डिजिटल ID और लॉगिन है, जिसके माध्यम से एक ही अकाउंट से महाराष्ट्र सरकार की ऑनलाइन सेवाओं और योजनाओं तक पहुंचा जा सकता है। MahaDBT जैसे पोर्टल पर साइन-इन के लिए इसकी आवश्यकता हो सकती है।"
+        },
+        {
+          q: "Maha ID किसे बनवाना चाहिए?",
+          a: "महाराष्ट्र के निवासी, जिनमें छात्र भी शामिल हैं, जो राज्य सरकार की योजनाओं, स्कॉलरशिप या ऑनलाइन सेवाओं के लिए आवेदन करना चाहते हैं और जहां Maha ID लॉगिन मांगा जाता है।"
+        },
+        {
+          q: "Maha ID के लिए कौन-कौन से दस्तावेज आवश्यक हैं?",
+          a: "आपका आधार कार्ड, साथ में चालू मोबाइल नंबर और ईमेल ID। आमतौर पर आधार की साफ कॉपी पर्याप्त होती है; मूल दस्तावेज आमतौर पर शुरुआत में आवश्यक नहीं होते।"
+        },
+        {
+          q: "Maha ID बनाने की प्रक्रिया क्या है?",
+          a: "प्रक्रिया में आपके आधार, मोबाइल और ईमेल विवरण लेना, Maha ID अकाउंट बनाना, लागू मोबाइल और ईमेल सत्यापन पूरा करना और आपको सौंपने से पहले यह जांचना शामिल है कि ID सही चल रही है।"
+        },
+        {
+          q: "Maha ID बनने में कितना समय लगता है?",
+          a: "सामान्यतः लगभग 24-48 घंटे लगते हैं। यह सत्यापन और पोर्टल की उपलब्धता पर निर्भर कर सकता है, इसलिए इसे अनुमानित समय माना जाना चाहिए।"
+        },
+        {
+          q: "Maha ID बनवाने के लिए कितने शुल्क लगते हैं?",
+          a: "Maha ID बनाने के लिए सामान्यतः कोई सरकारी शुल्क नहीं होता। Aarambh India का ₹99 प्रक्रिया में सहायता के लिए सेवा सुविधा शुल्क है। यदि कोई अन्य लागू शुल्क हो, तो प्रक्रिया शुरू करने से पहले उसकी जानकारी दी जाती है।"
+        },
+        {
+          q: "यदि Maha ID बनने में समस्या या देरी हो तो क्या होगा?",
+          a: "सामान्य कारणों में नाम या आधार में अंतर, मोबाइल या ईमेल सत्यापन पूरा न होना, गलत विवरण या पोर्टल की अस्थायी समस्या शामिल हो सकती है। इन्हें आमतौर पर सुधारकर प्रक्रिया दोबारा की जा सकती है।"
+        },
+        {
+          q: "Aarambh India Maha ID में कैसे सहायता करता है?",
+          a: "Aarambh India आपके विवरण की जांच करता है, Maha ID बनाने और सत्यापित करने में सहायता करता है, सामान्य जानकारी के अंतर को ठीक करने में मदद करता है और ID तैयार होने तक WhatsApp पर नियमित स्टेटस अपडेट देता है।"
+        }
+      ]
+    }
+  },
+
+  {
     id: "caste-certificate-haryana",
     image: caste,
     apply_form: "/aarambh-aadhaar-form.html",
@@ -2361,6 +2497,139 @@ const SERVICES = [
       ]
     }
   },
+  {
+    id: "mahadbt-scholarship-form",
+    image: mahadbt,
+    apply_form: "/aarambh-aadhaar-form.html",
+
+    name: {
+      en: "MahaDBT Scholarship Form",
+      hi: "महाडीबीटी स्कॉलरशिप फॉर्म"
+    },
+
+    category: {
+      en: "Certificates",
+      hi: "प्रमाण पत्र"
+    },
+
+    tag: {
+      en: "New",
+      hi: "नया"
+    },
+
+    fees: { service: 149, govt: null },
+
+    price: {
+      en: "₹149",
+      hi: "₹149"
+    },
+
+    summary: {
+      en: "Get help filling and submitting your MahaDBT scholarship application — with document checks, accurate details, and status updates until your form is submitted.",
+      hi: "अपना MahaDBT स्कॉलरशिप आवेदन भरने और जमा करने में सहायता पाएं — दस्तावेजों की जांच, सही विवरण और फॉर्म जमा होने तक स्टेटस अपडेट के साथ।"
+    },
+
+    benefits: {
+      en: [
+        "Assistance filling the MahaDBT scholarship application with your personal, family, and educational details.",
+        "A clear document checklist and review of your Aadhaar, last passing marksheet, and admission receipt before submission.",
+        "Guidance on the Maha ID login that the portal requires, with help creating one first if you do not have it.",
+        "Help understanding the scholarship options shown on the portal for your course and category.",
+        "Careful, accurate entry of details to help avoid rejection caused by mismatches or missing information.",
+        "Regular status updates over WhatsApp until your application is submitted."
+      ],
+
+      hi: [
+        "आपके व्यक्तिगत, पारिवारिक और शैक्षणिक विवरण के साथ MahaDBT स्कॉलरशिप आवेदन भरने में सहायता।",
+        "जमा करने से पहले आपके आधार, पिछली उत्तीर्ण परीक्षा की मार्कशीट और एडमिशन रसीद की स्पष्ट दस्तावेज सूची और जांच।",
+        "पोर्टल के लिए आवश्यक Maha ID लॉगिन में मार्गदर्शन, और यदि आपके पास Maha ID नहीं है तो पहले उसे बनवाने में सहायता।",
+        "पोर्टल पर आपके कोर्स और श्रेणी के अनुसार दिखाए गए स्कॉलरशिप विकल्पों को समझने में सहायता।",
+        "विवरण में अंतर या जानकारी की कमी के कारण आवेदन अस्वीकार होने से बचने के लिए सावधानी और सटीकता से विवरण भरना।",
+        "आवेदन जमा होने तक WhatsApp पर नियमित स्टेटस अपडेट।"
+      ]
+    },
+
+    faqs: {
+      en: [
+        {
+          q: "What is the MahaDBT scholarship?",
+          a: "MahaDBT is the Maharashtra government's Direct Benefit Transfer portal, where eligible students can apply for various scholarships and schemes online. Eligibility and benefits depend on the specific scheme."
+        },
+        {
+          q: "Who can apply for a MahaDBT scholarship?",
+          a: "Eligible students studying in Maharashtra can apply, depending on the scheme's rules such as course, category, and income criteria. We guide you on the options the portal shows for your profile; final eligibility is decided by the concerned department."
+        },
+        {
+          q: "What documents are required for the MahaDBT scholarship form?",
+          a: "The key documents are your Aadhaar card, your last passing marksheet, and your admission receipt. Depending on the scheme, additional documents such as an income or caste certificate may be requested. Clear scanned or photographed copies are generally sufficient."
+        },
+        {
+          q: "Do I need a Maha ID to apply?",
+          a: "Yes, a Maha ID is needed to sign in to the portal. If you do not have one yet, you can apply for it first through our Maha ID Card service and then continue with the scholarship form."
+        },
+        {
+          q: "What is the process for the MahaDBT scholarship form?",
+          a: "The process generally involves confirming your Maha ID, collecting your personal, family, and educational details, checking your documents, filling and submitting the scholarship application on the portal, and sharing the submission details with you."
+        },
+        {
+          q: "How long does the MahaDBT form take?",
+          a: "Filling and submitting the form typically takes around 24-48 hours after we receive your complete details and documents. Scholarship approval and payment timelines are decided by the department and your institution, and are separate from this."
+        },
+        {
+          q: "What are the charges involved?",
+          a: "Submitting a MahaDBT application does not generally involve a government fee. Aarambh India's ₹149 is a service facilitation fee for assisting with the form. If any other applicable charge arises, it is shared with you before proceeding."
+        },
+        {
+          q: "What happens if my scholarship application is rejected or sent back?",
+          a: "Applications can be sent back for reasons such as mismatched details, unclear or missing documents, or verification pending at the college or department. These can often be corrected and resubmitted where the portal allows."
+        },
+        {
+          q: "How does Aarambh India help with the MahaDBT scholarship form?",
+          a: "Aarambh India checks your details and documents, assists with filling and submitting the application, helps fix common information mismatches, and provides regular status updates over WhatsApp."
+        }
+      ],
+
+      hi: [
+        {
+          q: "MahaDBT स्कॉलरशिप क्या है?",
+          a: "MahaDBT महाराष्ट्र सरकार का डायरेक्ट बेनिफिट ट्रांसफर पोर्टल है, जहां पात्र विद्यार्थी विभिन्न स्कॉलरशिप और योजनाओं के लिए ऑनलाइन आवेदन कर सकते हैं। पात्रता और लाभ संबंधित योजना पर निर्भर करते हैं।"
+        },
+        {
+          q: "MahaDBT स्कॉलरशिप के लिए कौन आवेदन कर सकता है?",
+          a: "महाराष्ट्र में पढ़ रहे पात्र विद्यार्थी योजना के नियमों, जैसे कोर्स, श्रेणी और आय सीमा के अनुसार आवेदन कर सकते हैं। पोर्टल पर आपकी प्रोफ़ाइल के अनुसार दिखने वाले विकल्पों में हम मार्गदर्शन करते हैं; अंतिम पात्रता संबंधित विभाग तय करता है।"
+        },
+        {
+          q: "MahaDBT स्कॉलरशिप फॉर्म के लिए कौन-कौन से दस्तावेज आवश्यक हैं?",
+          a: "मुख्य दस्तावेज आपका आधार कार्ड, पिछली उत्तीर्ण परीक्षा की मार्कशीट और एडमिशन रसीद हैं। योजना के अनुसार आय या जाति प्रमाण पत्र जैसे अतिरिक्त दस्तावेज भी मांगे जा सकते हैं। आमतौर पर स्पष्ट स्कैन या फोटो कॉपी पर्याप्त होती है।"
+        },
+        {
+          q: "क्या आवेदन के लिए Maha ID आवश्यक है?",
+          a: "हां, पोर्टल पर साइन-इन के लिए Maha ID चाहिए। यदि आपके पास अभी नहीं है, तो पहले हमारी Maha ID Card सेवा से उसे बनवा सकते हैं और फिर स्कॉलरशिप फॉर्म आगे बढ़ा सकते हैं।"
+        },
+        {
+          q: "MahaDBT स्कॉलरशिप फॉर्म की प्रक्रिया क्या है?",
+          a: "प्रक्रिया में आपका Maha ID सुनिश्चित करना, व्यक्तिगत, पारिवारिक और शैक्षणिक विवरण लेना, दस्तावेजों की जांच करना, पोर्टल पर स्कॉलरशिप आवेदन भरकर जमा करना और जमा करने का विवरण आपके साथ साझा करना शामिल है।"
+        },
+        {
+          q: "MahaDBT फॉर्म में कितना समय लगता है?",
+          a: "आपके पूरे विवरण और दस्तावेज मिलने के बाद फॉर्म भरने और जमा करने में सामान्यतः लगभग 24-48 घंटे लगते हैं। स्कॉलरशिप की मंजूरी और भुगतान का समय विभाग और आपके संस्थान पर निर्भर करता है और इससे अलग है।"
+        },
+        {
+          q: "इसमें कितने शुल्क लगते हैं?",
+          a: "MahaDBT आवेदन जमा करने के लिए सामान्यतः कोई सरकारी शुल्क नहीं होता। Aarambh India का ₹149 फॉर्म में सहायता के लिए सेवा सुविधा शुल्क है। यदि कोई अन्य लागू शुल्क हो, तो प्रक्रिया शुरू करने से पहले उसकी जानकारी दी जाती है।"
+        },
+        {
+          q: "यदि स्कॉलरशिप आवेदन अस्वीकार हो या वापस भेजा जाए तो क्या होगा?",
+          a: "विवरण में अंतर, अस्पष्ट या अधूरे दस्तावेज, या कॉलेज या विभाग में सत्यापन लंबित होने जैसे कारणों से आवेदन वापस भेजा जा सकता है। जहां पोर्टल अनुमति देता है, वहां इन्हें सुधारकर दोबारा जमा किया जा सकता है।"
+        },
+        {
+          q: "Aarambh India MahaDBT स्कॉलरशिप फॉर्म में कैसे सहायता करता है?",
+          a: "Aarambh India आपके विवरण और दस्तावेजों की जांच करता है, आवेदन भरने और जमा करने में सहायता करता है, सामान्य जानकारी के अंतर ठीक करने में मदद करता है और WhatsApp पर नियमित स्टेटस अपडेट देता है।"
+        }
+      ]
+    }
+  },
+
   {
     id: "fssai-new-license",
     image: fssai,
@@ -3581,6 +3850,139 @@ const SERVICES = [
       ]
     }
   },
+  {
+    id: "ll-test-pass",
+    image: ll_test,
+    apply_form: "/aarambh-aadhaar-form.html",
+
+    name: {
+      en: "LL Test Pass",
+      hi: "एलएल टेस्ट पास"
+    },
+
+    category: {
+      en: "Transport",
+      hi: "परिवहन"
+    },
+
+    tag: {
+      en: "New",
+      hi: "नया"
+    },
+
+    fees: { service: 199, govt: null },
+
+    price: {
+      en: "₹199",
+      hi: "₹199"
+    },
+
+    summary: {
+      en: "Get help with your online Learner's Licence test — login and slot support, live-photo guidance, and test preparation so you can take the test with confidence.",
+      hi: "अपने ऑनलाइन लर्नर लाइसेंस टेस्ट में सहायता पाएं — लॉगिन और स्लॉट में सहायता, लाइव फोटो मार्गदर्शन और टेस्ट की तैयारी, ताकि आप आत्मविश्वास से टेस्ट दे सकें।"
+    },
+
+    benefits: {
+      en: [
+        "Support with logging in to your Learner's Licence application and getting the online test ready.",
+        "Guidance on the live photo and camera requirements so your identity verification goes smoothly.",
+        "Test preparation material and tips on road signs, traffic rules, and the question pattern.",
+        "Help selecting a convenient time to take the online test, where the portal allows.",
+        "Guidance on what to do next after the test, including the next step towards a Permanent Driving Licence.",
+        "Regular status updates over WhatsApp from the time you share your details."
+      ],
+
+      hi: [
+        "आपके लर्नर लाइसेंस आवेदन में लॉगिन करने और ऑनलाइन टेस्ट तैयार करने में सहायता।",
+        "लाइव फोटो और कैमरा संबंधी आवश्यकताओं में मार्गदर्शन, ताकि आपका पहचान सत्यापन सुचारू रूप से हो।",
+        "सड़क संकेतों, ट्रैफिक नियमों और प्रश्नों के पैटर्न पर तैयारी सामग्री और सुझाव।",
+        "जहां पोर्टल अनुमति देता है, वहां ऑनलाइन टेस्ट के लिए सुविधाजनक समय चुनने में सहायता।",
+        "टेस्ट के बाद आगे क्या करना है, जिसमें स्थायी ड्राइविंग लाइसेंस की ओर अगला कदम शामिल है, इसकी जानकारी।",
+        "आपका विवरण साझा करने के बाद WhatsApp पर नियमित स्टेटस अपडेट।"
+      ]
+    },
+
+    faqs: {
+      en: [
+        {
+          q: "What is the LL Test Pass service?",
+          a: "It is an assistance service for the online Learner's Licence test. We help you with login support, live-photo guidance, preparation material, and the test process so you are ready to take the test."
+        },
+        {
+          q: "Who needs this service?",
+          a: "Applicants who have already applied for a Learner's Licence and now need to complete the online learner's test, and want help with the process and preparation."
+        },
+        {
+          q: "What do I need to share for this service?",
+          a: "Your Learner's Licence application number, date of birth, and the test password for your application, along with a clear live photo. If you have not yet applied for a Learner's Licence, you can apply first through our Learner's Licence service."
+        },
+        {
+          q: "Do I have to take the test myself?",
+          a: "Yes. As per RTO rules, the applicant must personally take the online test with live photo verification. Aarambh India assists with the process, preparation, and technical guidance, but does not take the test on your behalf."
+        },
+        {
+          q: "Do you guarantee that I will pass the test?",
+          a: "No. The result is decided by the RTO's online test system based on your own performance. We help you prepare and understand the process, but we cannot guarantee a pass."
+        },
+        {
+          q: "How long does the process take?",
+          a: "We typically start assisting within 24-48 hours after receiving your complete details. The actual test slot and timelines depend on the RTO portal and your availability, so this is an estimate rather than a guarantee."
+        },
+        {
+          q: "What are the charges involved?",
+          a: "The government fee for the Learner's Licence is paid during the application itself. Aarambh India's ₹199 is a service facilitation fee for the test assistance. If any other applicable charge arises, it is shared with you before proceeding."
+        },
+        {
+          q: "What happens if I do not clear the test?",
+          a: "You can usually retake the test as per the RTO's rules. Retake limits, waiting periods, and any fee vary by state. We guide you on the next steps based on what the portal allows."
+        },
+        {
+          q: "How does Aarambh India help with the LL test?",
+          a: "Aarambh India verifies your details, assists with login and live-photo requirements, shares preparation material, guides you through the test process, and provides regular status updates over WhatsApp."
+        }
+      ],
+
+      hi: [
+        {
+          q: "LL Test Pass सेवा क्या है?",
+          a: "यह ऑनलाइन लर्नर लाइसेंस टेस्ट के लिए एक सहायता सेवा है। हम लॉगिन में सहायता, लाइव फोटो मार्गदर्शन, तैयारी सामग्री और टेस्ट प्रक्रिया में मदद करते हैं, ताकि आप टेस्ट देने के लिए तैयार रहें।"
+        },
+        {
+          q: "यह सेवा किसे चाहिए?",
+          a: "वे आवेदक, जिन्होंने लर्नर लाइसेंस के लिए आवेदन कर दिया है और अब ऑनलाइन लर्नर टेस्ट पूरा करना है, तथा प्रक्रिया और तैयारी में सहायता चाहते हैं।"
+        },
+        {
+          q: "इस सेवा के लिए मुझे क्या साझा करना होगा?",
+          a: "आपका लर्नर लाइसेंस आवेदन नंबर, जन्म तिथि और आवेदन का टेस्ट पासवर्ड, साथ में एक साफ लाइव फोटो। यदि आपने अभी तक लर्नर लाइसेंस के लिए आवेदन नहीं किया है, तो पहले हमारी लर्नर लाइसेंस सेवा से आवेदन कर सकते हैं।"
+        },
+        {
+          q: "क्या टेस्ट मुझे खुद देना होगा?",
+          a: "हां। RTO के नियमों के अनुसार आवेदक को लाइव फोटो सत्यापन के साथ ऑनलाइन टेस्ट स्वयं देना होता है। Aarambh India प्रक्रिया, तैयारी और तकनीकी मार्गदर्शन में सहायता करता है, लेकिन आपकी ओर से टेस्ट नहीं देता।"
+        },
+        {
+          q: "क्या आप टेस्ट पास होने की गारंटी देते हैं?",
+          a: "नहीं। परिणाम RTO की ऑनलाइन टेस्ट प्रणाली द्वारा आपके अपने प्रदर्शन के आधार पर तय होता है। हम तैयारी करने और प्रक्रिया समझने में सहायता करते हैं, लेकिन पास होने की गारंटी नहीं दे सकते।"
+        },
+        {
+          q: "इस प्रक्रिया में कितना समय लगता है?",
+          a: "आपका पूरा विवरण मिलने के बाद हम आमतौर पर 24-48 घंटे में सहायता शुरू कर देते हैं। वास्तविक टेस्ट स्लॉट और समय RTO पोर्टल और आपकी उपलब्धता पर निर्भर करता है, इसलिए इसे अनुमानित समय माना जाना चाहिए।"
+        },
+        {
+          q: "इसमें कितने शुल्क लगते हैं?",
+          a: "लर्नर लाइसेंस का सरकारी शुल्क आवेदन के समय ही दिया जाता है। Aarambh India का ₹199 टेस्ट में सहायता के लिए सेवा सुविधा शुल्क है। यदि कोई अन्य लागू शुल्क हो, तो प्रक्रिया शुरू करने से पहले उसकी जानकारी दी जाती है।"
+        },
+        {
+          q: "यदि मैं टेस्ट पास न कर पाऊं तो क्या होगा?",
+          a: "आमतौर पर RTO के नियमों के अनुसार टेस्ट दोबारा दिया जा सकता है। दोबारा टेस्ट की सीमा, प्रतीक्षा अवधि और शुल्क राज्य के अनुसार अलग हो सकते हैं। पोर्टल जो अनुमति देता है, उसके आधार पर हम अगले कदम बताते हैं।"
+        },
+        {
+          q: "Aarambh India LL टेस्ट में कैसे सहायता करता है?",
+          a: "Aarambh India आपके विवरण की जांच करता है, लॉगिन और लाइव फोटो संबंधी आवश्यकताओं में सहायता करता है, तैयारी सामग्री देता है, टेस्ट प्रक्रिया में मार्गदर्शन करता है और WhatsApp पर नियमित स्टेटस अपडेट देता है।"
+        }
+      ]
+    }
+  },
+
   {
     id: "permanent-dl",
     image: dl,
