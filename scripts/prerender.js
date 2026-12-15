@@ -34,11 +34,11 @@ if (!existsSync(path.join(DIST, "index.html"))) {
 async function loadServices() {
   let src = readFileSync(path.join(ROOT, "src", "servicesData.js"), "utf8");
   const images = [];
-  src = src.replace(/^import\s+(\w+)\s+from\s+"\.\/assets\/service_images\/([^"]+)";?\s*$/gm, (m, v, f) => {
+  src = src.replace(/^\s*import\s+(\w+)\s+from\s+["']\.\/assets\/service_images\/([^"']+)["'];?\s*(?:\/\/.*)?$/gm, (m, v, f) => {
     images.push(f);
     return `const ${v} = "/service-images/${f}";`;
   });
-  if (/^import\s/m.test(src)) throw new Error("servicesData.js has an unexpected import — update scripts/prerender.js");
+  if (/^\s*import\s/m.test(src)) throw new Error("servicesData.js has an unexpected import — update scripts/prerender.js");
   const tmp = path.join(__dirname, ".tmp-servicesData.mjs");
   writeFileSync(tmp, src, "utf8");
   try {
